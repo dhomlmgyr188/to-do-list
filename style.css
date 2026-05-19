@@ -1,0 +1,212 @@
+*,
+::before,
+::after {
+    box-sizing: border-box;
+    padding: 0;
+    margin: 0;
+}
+
+body {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+    font-size: 16px;
+    color: black;
+    background-color: aliceblue;
+    line-height: 1.6;
+}
+
+.to-do-list,
+.calculator {
+    padding: 32px;
+    display: flex;
+    gap: 32px;
+    flex-direction: column;
+    background: rgb(161, 161, 161);
+    border-radius: 8px;
+    box-shadow: inset 0px 0px 5px 1px black,
+        0px 0px 5px 1px gray;
+}
+
+.e-input {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 4px;
+    outline: none;
+    border: 2px solid gray;
+    width: 100%;
+    height: 90px;
+    padding: 0 16px;
+    overflow: hidden;
+    font-size: 32px;
+}
+
+input:disabled {
+    background-color: white;
+}
+
+
+.button__actions--calc {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+}
+
+.e-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 70px;
+    width: 100%;
+    font-size: 32px;
+    outline: none;
+    border: 1px solid transparent;
+    border-radius: 4px;
+    color: black;
+    cursor: pointer;
+    transition: all 200ms ease;
+}
+
+
+.e-btn:active {
+    color: white;
+    background-color: inherit;
+}
+
+.e-btn:focus {
+    border: 1px solid black;
+}
+
+.container {
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+    padding: 32px 64px;
+    background-color: white;
+    border-radius: 16px;
+    box-shadow: inset 0px 0px 4px 1px gray;
+}
+
+.line-title {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.line-title::after,
+.line-title::before {
+    content: "";
+    background-color: black;
+    flex: 1;
+    height: 2px;
+}
+
+.line-text {
+    text-align: center;
+    color: black;
+    font-size: large;
+    text-shadow: -1px -1px 20px black;
+}
+
+.tasks-container {
+    display: flex;
+    justify-content: center;
+    flex-direction: column;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.task {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-direction: row-reverse;
+    flex-wrap: wrap;
+    gap: 16px;
+    padding: 8px 16px;
+    border: 2px solid white;
+    color: white;
+    font-size: larger;
+}
+
+.done {
+    background-color: rgb(33, 41, 25);
+}
+
+.no-task {
+    color: white;
+    font-size: larger;
+    width: 100%;
+    text-align: center;
+    opacity: 0.8;
+}
+
+.editBtn,
+.completeBtn,
+.deleteBtn {
+    font-weight: bold;
+    color: white;
+    padding: 8px 16px;
+    border-radius: 8px;
+    border: 1px solid transparent;
+    outline: none;
+    cursor: pointer;
+    transition: transform 100ms ease-in-out;
+}
+
+.deleteBtn {
+    background-color: red;
+}
+
+.completeBtn {
+    background-color: green;
+}
+
+.editBtn {
+    background-color: blue;
+}
+
+.editBtn:hover,
+.completeBtn:hover,
+.deleteBtn:hover {
+    transform: scale(1.1);
+}
+
+.editBtn:active,
+.completeBtn:active,
+.deleteBtn:active {
+    border: 1px solid black;
+}
+
+.task-actions {
+    display: flex;
+    gap: 8px;
+}
+
+.done span {
+    text-decoration: line-through;
+}
+
+.not-complete {
+    background-color: rgb(255, 106, 106);
+    color: black;
+}
+
+.editBtn:disabled,
+.completeBtn:disabled {
+    opacity: 0.8;
+    cursor: not-allowed;
+}
+
+.completeBtn:disabled:hover,
+.editBtn:disabled:hover {
+    transform: none;
+}
+
+.completeBtn:disabled:active,
+.editBtn:disabled:active {
+    border: 1px solid transparent;
+}
